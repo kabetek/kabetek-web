@@ -79,6 +79,12 @@ section, .pie { padding-inline: max(5vw, 16px); }
 /* ---------- carta ---------- */
 .carta { padding-top: 80px; padding-bottom: 40px; text-align: center; max-width: 1240px; margin: 0 auto; }
 .sub { color: var(--suave); margin: 10px auto 26px; max-width: 560px; }
+.menu-hoy { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; max-width: 720px; margin: 0 auto 30px; padding: 18px 20px; border-radius: 18px; background: var(--rojo2); color: #fff; text-align: left; text-decoration: none; }
+.menu-hoy > span:first-child { flex: 1 1 240px; }
+.menu-hoy b { display: block; font-size: 19px; line-height: 1.25; }
+.menu-hoy small { display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: #ffe0e3; }
+.menu-hoy-ir { flex: 1 0 auto; max-width: 100%; padding: 12px 20px; border-radius: 99px; background: #fff; color: #120d0e; font-weight: 700; font-size: 15px; text-align: center; }
+.menu-hoy:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .pestanas { display: flex; justify-content: center; gap: 22px; margin: 0 -16px 34px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
 .pestanas::-webkit-scrollbar { display: none; }
 .pestanas button { flex: none; }
@@ -92,6 +98,12 @@ section, .pie { padding-inline: max(5vw, 16px); }
 .plato .foto { position: relative; display: block; height: clamp(120px, 20vw, 190px); margin: -46px 0 10px; }
 .plato .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 16px 18px rgba(0,0,0,.6)); transition: transform .4s; }
 .plato:hover .foto img { transform: scale(1.06) rotate(-2deg); }
+.plato.real .foto { height: auto; aspect-ratio: 5 / 6; margin: -30px -16px 14px; border-radius: 22px 22px 0 0; overflow: hidden; }
+.plato.real .foto img { object-fit: cover; object-position: center 20%; filter: none; }
+@media (min-width: 760px) { .plato:not(.real) { align-self: end; } }
+@media (max-width: 520px) { .plato .precio { font-size: 14px; } .plato .mas { width: 34px; height: 34px; } }
+.plato.real:hover .foto img { transform: scale(1.05); }
+.plato.real .reina-tag { top: -18px; }
 .plato h3 { font-size: clamp(15px, 1.7vw, 19px); font-weight: 700; letter-spacing: 0; line-height: 1.25; }
 .plato p { color: var(--suave); font-size: 13px; line-height: 1.45; margin: 6px 0 12px; flex: 1; }
 .plato .abajo { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -175,6 +187,7 @@ section, .pie { padding-inline: max(5vw, 16px); }
 @media (min-width: 700px) { .dialogo { border-radius: 26px; } }
 .dialogo h3 { font-size: 26px; padding-right: 40px; }
 .dialogo .foto-dlg { width: 74%; max-height: 240px; object-fit: contain; margin: -4px auto 10px; filter: drop-shadow(0 18px 20px rgba(0,0,0,.6)); }
+.dialogo .foto-dlg.real { width: 100%; height: 250px; max-height: none; object-fit: cover; border-radius: 18px; margin: 0 0 16px; filter: none; }
 .dialogo .desc { color: var(--suave); margin: 6px 0 12px; }
 .cerrar { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--borde); background: var(--tarjeta); color: #fff; font-size: 22px; cursor: pointer; }
 .tres { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 16px; }
@@ -187,10 +200,12 @@ section, .pie { padding-inline: max(5vw, 16px); }
 .cantidad button { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--tarjeta); color: #fff; font-size: 20px; cursor: pointer; }
 .cantidad b { min-width: 22px; text-align: center; }
 .linea { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px dashed var(--borde); }
-.linea img { width: 48px; height: 48px; object-fit: contain; flex: none; }
+.linea img { width: 48px; height: 48px; object-fit: contain; flex: none; border-radius: 10px; }
 .linea .que { flex: 1; }
 .linea small { display: block; color: var(--suave); font-size: 12px; }
-.total { display: flex; justify-content: space-between; font-size: 24px; font-weight: 800; margin-top: 14px; }
+.total { display: flex; justify-content: space-between; gap: 18px; font-size: 22px; line-height: 1.25; font-weight: 800; margin: 14px 0 6px; }
+.total span:first-child { flex: none; }
+.total span:last-child { text-align: right; }
 .total-otras { margin: 0 0 14px; color: var(--suave); text-align: right; font-size: 14px; }
 .burbuja { white-space: pre-wrap; background: #1f3b2b; color: #e9fff0; border-radius: 16px 16px 16px 4px; padding: 14px; font-size: 14px; margin: 8px 0 16px; }
 .para { color: var(--suave); font-size: 13px; margin: 10px 0 0; }
